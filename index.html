@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET English Paper-1 - Part 1</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e3f2fd; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #0d47a1, #1976d2); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #bbdefb; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #90caf9; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #0d47a1; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #e3f2fd; border-color: #0d47a1; }
+        #submit-btn { width: 100%; padding: 15px; background: #0d47a1; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #0d47a1; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .explanation { margin-top: 10px; padding: 12px; background: #e3f2fd; border-radius: 5px; font-size: 0.95rem; color: #0d47a1; border: 1px dashed #1976d2; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #0d47a1; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET English Paper-1: Part 1</h1>
+        <p>Parts of Speech - I (Nouns, Pronouns & Verbs)</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #0d47a1; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Test / రిజల్ట్స్ చూడండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Your English Performance</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. Identify the 'Noun' in the sentence: 'The cat is sleeping on the mat.'", options: ["cat", "sleeping", "on", "is"], correct: 0, exp: "Noun is a name of a person, animal, or thing. 'Cat' is an animal. | నామవాచకం అనేది ఒక వ్యక్తి, జంతువు లేదా వస్తువు పేరు. 'Cat' ఇక్కడ జంతువు పేరు." },
+        { q: "2. Which of the following is a 'Proper Noun'?", options: ["City", "Hyderabad", "River", "Boy"], correct: 1, exp: "Proper Noun refers to a specific name. 'Hyderabad' is a specific city. | Proper Noun అనేది ఒక ప్రత్యేకమైన పేరును సూచిస్తుంది." },
+        { q: "3. Choose the 'Pronoun' from the options:", options: ["Ravi", "He", "Teacher", "Book"], correct: 1, exp: "Pronoun is used in place of a noun. 'He' replaces a boy's name. | నామవాచకానికి బదులుగా వాడేది సర్వనామం (Pronoun)." },
+        { q: "4. Identify the 'Main Verb': 'Raju is writing a story.'", options: ["is", "writing", "story", "Raju"], correct: 1, exp: "Main verb shows the action. 'Writing' is the action here. | పనిని తెలిపేది క్రియ (Verb). ఇక్కడ 'Writing' అనేది పని." },
+        { q: "5. What is the plural form of 'Child'?", options: ["Childs", "Childrens", "Children", "Childes"], correct: 2, exp: "The plural of child is an irregular noun 'Children'. | Child కి బహువచనం Children." },
+        { q: "6. 'I' is a ____ person pronoun.", options: ["First", "Second", "Third", "None"], correct: 0, exp: "I and We are First Person pronouns. | I మరియు We అనేవి ఉత్తమ పురుష (First Person) సర్వనామాలు." },
+        { q: "7. Which of these is an 'Abstract Noun' (which we cannot see or touch)?", options: ["Table", "Apple", "Honesty", "Car"], correct: 2, exp: "Abstract nouns are feelings or qualities like 'Honesty'. | కంటికి కనిపించని గుణాలను తెలిపేది Abstract Noun." },
+        { q: "8. Find the 'Helping Verb': 'They have finished the work.'", options: ["finished", "have", "work", "They"], correct: 1, exp: "'Have' is a helping verb used with the past participle. | 'Have' ఇక్కడ సహాయక క్రియ (Helping Verb)." },
+        { q: "9. Identify the 'Collective Noun' in: 'A flock of birds is flying.'", options: ["birds", "flying", "flock", "is"], correct: 2, exp: "Collective noun refers to a group. 'Flock' is a group of birds. | సమూహాన్ని తెలిపేది Collective Noun." },
+        { q: "10. 'She' is used for a ____ gender.", options: ["Masculine", "Feminine", "Neuter", "Common"], correct: 1, exp: "She is a feminine pronoun used for females. | 'She' స్త్రీలింగానికి వాడే సర్వనామం." },
+        { q: "11. Identify the 'Action Verb': 'The baby cried loudly.'", options: ["baby", "loudly", "cried", "None"], correct: 2, exp: "'Cried' is the action performed by the baby. | 'Cried' అనేది ఇక్కడ జరిగిన పని." },
+        { q: "12. Which of the following is a 'Material Noun'?", options: ["Gold", "Happiness", "Class", "School"], correct: 0, exp: "Material noun is the name of a raw matter or substance. | పదార్థాల పేర్లను తెలిపేది Material Noun." },
+        { q: "13. 'Myself' is a ____ pronoun.", options: ["Personal", "Reflexive", "Relative", "Demonstrative"], correct: 1, exp: "Pronouns ending in -self are Reflexive pronouns. | -self తో ముగిసేవి Reflexive సర్వనామాలు." },
+        { q: "14. What is the past tense of 'Go'?", options: ["Goed", "Gone", "Went", "Going"], correct: 2, exp: "Go (V1) - Went (V2) - Gone (V3). | Go యొక్క భూతకాల రూపం Went." },
+        { q: "15. 'This is my book.' Here 'This' is a ____ pronoun.", options: ["Personal", "Demonstrative", "Indefinite", "Relative"], correct: 1, exp: "Demonstrative pronouns point out things (This, That, These, Those). | వస్తువులను చూపిస్తూ చెప్పేవి Demonstrative Pronouns." },
+        { q: "16. Identify the 'Noun' in: 'Water is essential for life.'", options: ["Water", "is", "essential", "for"], correct: 0, exp: "'Water' is a noun (name of a substance). | 'Water' ఇక్కడ నామవాచకం." },
+        { q: "17. 'It' is used for ____.", options: ["Persons", "Animals and non-living things", "Groups", "None"], correct: 1, exp: "It is a third-person singular pronoun for objects/animals. | జంతువులకు, వస్తువులకు 'It' వాడుతారు." },
+        { q: "18. 'Eat, Sleep, Play' are examples of:", options: ["Nouns", "Pronouns", "Verbs", "Adjectives"], correct: 2, exp: "These words show actions, so they are verbs. | ఇవి పనులను తెలుపుతున్నాయి కాబట్టి క్రియలు (Verbs)." },
+        { q: "19. Plural of 'Mango' is:", options: ["Mangos", "Mangoes", "Mangose", "None"], correct: 1, exp: "Nouns ending in 'o' usually take 'es' for plural. | 'o' తో ముగిసే పదాలకు బహువచనంలో 'es' చేరుతుంది." },
+        { q: "20. 'The teacher taught us a lesson.' Identify the object pronoun:", options: ["teacher", "taught", "us", "lesson"], correct: 2, exp: "'Us' is the object form of 'We'. | ఇక్కడ 'Us' అనేది కర్మ స్థానంలో ఉన్న సర్వనామం." },
+        { q: "21. 'Iron is a useful metal.' Identify the material noun:", options: ["useful", "metal", "Iron", "is"], correct: 2, exp: "'Iron' is the name of a metal/material. | 'Iron' ఇక్కడ Material Noun." },
+        { q: "22. The V3 (Past Participle) form of 'Write' is:", options: ["Wrote", "Written", "Writing", "Writes"], correct: 1, exp: "Write (V1), Wrote (V2), Written (V3). | Write యొక్క మూడవ రూపం Written." },
+        { q: "23. Choose the 'Common Noun':", options: ["India", "January", "Raju", "Student"], correct: 3, exp: "Common noun is a general name for a category. | ఒక వర్గానికి ఇచ్చే సాధారణ పేరు Common Noun." },
+        { q: "24. 'Who' is used in: 'The man who is standing there is my uncle.'", options: ["Reflexive", "Relative Pronoun", "Personal", "None"], correct: 1, exp: "Relative pronouns link a clause to a noun. | వాక్యాన్ని నామవాచకంతో కలిపేది Relative Pronoun." },
+        { q: "25. Identify the 'Helping Verb': 'She will visit the doctor.'", options: ["visit", "will", "doctor", "She"], correct: 1, exp: "'Will' is a modal helping verb. | 'Will' ఇక్కడ భవిష్యత్తును తెలిపే సహాయక క్రియ." },
+        { q: "26. 'Army' is an example of:", options: ["Proper Noun", "Collective Noun", "Abstract Noun", "Material Noun"], correct: 1, exp: "Army is a collection of soldiers. | సైనికుల సమూహాన్ని తెలిపే Collective Noun ఇది." },
+        { q: "27. 'You' is used for:", options: ["First person", "Second person", "Third person", "None"], correct: 1, exp: "'You' is the person being spoken to (Second Person). | ఎదుటి వ్యక్తిని సంబోధించే 'You' అనేది Second Person." },
+        { q: "28. Identify the 'Verb': 'Birds fly in the sky.'", options: ["Birds", "fly", "sky", "in"], correct: 1, exp: "Fly is the action. | 'Fly' (ఎగరడం) అనేది ఇక్కడ క్రియ." },
+        { q: "29. Plural form of 'Knife':", options: ["Knifes", "Knive", "Knives", "Knifese"], correct: 2, exp: "Words ending in 'fe' change to 'ves' in plural. | 'fe' తో ముగిసే పదాలకు 'ves' చేరుతుంది." },
+        { q: "30. 'Everyone is happy.' Here 'Everyone' is a/an:", options: ["Indefinite Pronoun", "Proper Noun", "Verb", "None"], correct: 0, exp: "Words like Everyone, Someone are Indefinite Pronouns. | ఖచ్చితంగా ఒకరిని కాకుండా అందరినీ తెలిపేది Indefinite Pronoun." }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+                <div class="explanation"><strong>Rule / వివరణ:</strong> ${q.exp}</div>
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/questions.length)*100).toFixed(0)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30. / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
